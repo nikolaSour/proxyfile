@@ -2,6 +2,8 @@
 
 在 VPS 上部署本机 HTTPS 静态站点，用作 Xray REALITY 的目标网站。Caddy 负责申请和续期证书，站点监听 `127.0.0.1:8443`。
 
+仓库还提供独立的 [Go 上游 SOCKS5 预认证连接池](upstream-pool/README.md)，用于提前完成住宅代理的 TCP 建连和认证。它与下方的网站安装脚本分别部署。
+
 ## 一键安装
 
 准备使用 systemd 的 Debian 12、Debian 13 或 Ubuntu 24.04 VPS（amd64 或 arm64）。安装 `curl`，把域名的 A 记录直接指向 VPS，并确保 TCP 80 能从公网访问。证书使用 IPv4 HTTP-01 验证，安装前请关闭该域名的 CDN 代理并移除 AAAA 记录。使用尚未安装 Caddy、且 TCP 80、8443 和 2019 空闲的 VPS。

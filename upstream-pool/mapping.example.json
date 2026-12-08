@@ -1,0 +1,4 @@
+[
+  {"tag": "relay-us", "port": 32400},
+  {"tag": "relay-jp", "port": 32401}
+]
